@@ -1,16 +1,18 @@
 # CSE220 Lab 4 Part C
 
-The final design combines SPATIAL (4,096 history entries, four ways), Footprint Vote with packed history, and AccessMap (256 regions). It uses 255,997 bytes of metadata and achieved 9.45% higher geometric-mean IPC than Golden Cove on the course SPEC2017 integer suite.
+The final design combines SPATIAL (4,096 history entries, four ways), Footprint Vote with packed history, and AccessMap (256 regions). It uses 255,997 bytes of metadata and achieved 9.45% higher geometric-mean IPC than Golden Cove in the audited Hummingbird runs on the course SPEC2017 integer suite.
 
 ## Reproduce the experiment
 
 Use the [course Scarab-infra checkout](https://github.com/litz-lab/scarab-infra/tree/bad9c662b4ab4c959c6475cfdfff3f426c252022) and its normal Linux container setup. If you are setting up the environment for the first time, run `./sci --init` and obtain the course `spec2017/rate_int_v2` traces there.
 
 1. Clone this repository with `git clone --recurse-submodules https://github.com/darthnithin/cse220-lab4.git`.
-2. Copy [`lab4exp.json`](lab4exp.json) into `scarab-infra/json/`. In that copy, set `root_dir` to your output directory, `application_dir` to an existing applications directory, `scarab_path` to this clone, and `traces_dir` to the course traces. Use absolute paths.
+2. Copy [`lab4exp.json`](lab4exp.json) into `scarab-infra/json/`. In that copy, set `root_dir` to your output directory, `application_dir` to an existing applications directory, `scarab_path` to this clone, and `traces_dir` to the course traces. Use absolute paths without spaces, including for the Scarab-infra checkout. The trace root should contain `spec2017/rate_int_v2/<workload>/traces/simp/<cluster_id>.zip`.
 3. From the Scarab-infra directory, run `./sci --sim lab4exp`. The descriptor selects the pinned optimized Scarab builds for both configurations. Scarab-infra builds either revision from this clone if its binary is missing from the cache.
 
-The descriptor runs the original 59 SimPoints across 20 inputs, with 50 million warmup instructions and a 10 million instruction measurement segment. For each input, divide the weighted measured instructions by the weighted measured cycles. Take the geometric mean of the 20 per-input IPC ratios to compare with the baseline.
+The descriptor runs the original 59 SimPoints across 20 inputs, with 50 million warmup instructions and a 10 million instruction measurement segment. For each input, divide the weighted measured instructions by the weighted measured cycles. Divide the candidate IPC by the baseline IPC for each input, then take the geometric mean of the 20 ratios. The `Avg` in the Scarab-infra IPC table uses arithmetic averages.
+
+The original Hummingbird measurements used GCC 13.2 and a native optimized Scarab build with LTO disabled. The course container builds the same pinned source with its own toolchain and build settings.
 
 # Scarab Quick Start Guide
 Install:
