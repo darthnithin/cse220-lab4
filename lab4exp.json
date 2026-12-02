@@ -1,0 +1,52 @@
+{
+  "descriptor_type": "simulation",
+  "architecture": "golden_cove",
+  "experiment": "lab4exp",
+  "workload_manager": "manual",
+  "root_dir": "/path/to/lab4-run",
+  "application_dir": "/path/to/lab4-run/applications",
+  "scarab_path": "/path/to/cse220-lab4",
+  "scarab_build": "opt",
+  "traces_dir": "/path/to/course-traces",
+  "top_simpoint": true,
+  "simulations": [
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": null,
+      "cluster_id": null,
+      "simulation_type": "memtrace",
+      "warmup": 50000000
+    }
+  ],
+  "configurations": {
+    "baseline": {
+      "params": "--pref_framework_on=1 --pref_num_l1_prefetchers=0 --pref_num_mlc_prefetchers=0 --pref_num_dcache_prefetchers=0 --pref_throttlefb_on=0 --pref_num_l1_prefetchers=1 --pref_l1_prefetchers=TYPE_STREAM,DEST_L1",
+      "binary": "scarab_63fc7eb",
+      "slurm_options": "",
+      "memory_overhead_mb": 0
+    },
+    "partc-spatial-amp256-ways4": {
+      "params": "--num_cores=1 --pref_framework_on=1 --pref_num_l1_prefetchers=1 --pref_l1_prefetchers=TYPE_STREAM,DEST_L1 --pref_num_dcache_prefetchers=3 --pref_num_mlc_prefetchers=0 --pref_oracle_train_on=0 --pref_train_on_pref_misses=0 --pref_throttlefb_on=0 --pref_dcache_prefetchers=TYPE_ACCESSMAP,DEST_DCACHE,TYPE_FOOTPRINTVOTE,DEST_DCACHE,TYPE_SPATIAL,DEST_DCACHE --pref_dl0_fill_dcache=1 --pref_throttle_on=0 --pref_dhal=0 --pref_accessmap_regions=256 --pref_accessmap_region_lines=64 --pref_accessmap_degree=4 --pref_accessmap_distance=0 --pref_accessmap_evidence=2 --pref_accessmap_max_stride=32 --pref_accessmap_same_page=0 --pref_accessmap_admit_hits=1 --pref_accessmap_duplicate_window=128 --pref_pcdelta_entries=1024 --pref_pcdelta_patterns=2048 --pref_pcdelta_mode=1 --pref_pcdelta_degree=0 --pref_pcdelta_distance=4 --pref_pcdelta_confidence=2 --pref_pcdelta_max_delta=64 --pref_pcdelta_same_page=0 --pref_pcdelta_duplicate_window=32 --pref_footprint_vote_active_entries=128 --pref_footprint_vote_history_entries=4096 --pref_footprint_vote_max_idle=16384 --pref_footprint_vote_degree=8 --pref_footprint_vote_min_samples=2 --pref_footprint_vote_vote_percent=50 --pref_footprint_vote_duplicate_window=128 --pref_spatial_active_entries=256 --pref_spatial_history_entries=4096 --pref_spatial_region_lines=32 --pref_spatial_degree=4 --pref_spatial_threshold=1 --pref_spatial_rotate=0 --pref_spatial_generation_window=4096 --pref_spatial_pressure_gate=2 --pref_footprint_vote_need_mode=0 --pref_footprint_vote_history_pack=1 --pref_spatial_history_ways=4",
+      "binary": "scarab_7c04601",
+      "slurm_options": "",
+      "memory_overhead_mb": 0
+    }
+  },
+  "collect_stats": {
+    "configs": null
+  },
+  "visualize": {
+    "baseline": "baseline",
+    "counters": [
+      "IPC",
+      "DCACHE_MISS_count",
+      "MLC_MISS_count",
+      "POWER_MEMORY_CTRL_READ_count"
+    ]
+  },
+  "mem": {
+    "collection_baseline": null,
+    "fallback_mb": 16384
+  }
+}
