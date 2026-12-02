@@ -84,6 +84,34 @@ HWP pref_table [] = {
           pref_markov_umlc_miss,        		NULL,  	pref_markov_umlc_prefhit,   		
 	    pref_markov_ul1_miss, 		NULL,    pref_markov_ul1_prefhit  , NULL, NULL   }, 
 
+    /* PCDELTA: bounded online per-PC cache-line history. */
+    { "pcdelta", NULL, pref_pcdelta_init, NULL,
+      pref_pcdelta_per_core_done,
+      pref_pcdelta_dl0_miss, pref_pcdelta_dl0_hit, pref_pcdelta_dl0_hit,
+      pref_pcdelta_umlc_miss, pref_pcdelta_umlc_hit, NULL,
+      NULL, NULL, NULL, NULL, NULL },
+
+    /* ACCESSMAP: bounded online cross-PC spatial access maps. */
+    { "accessmap", NULL, pref_accessmap_init, NULL,
+      pref_accessmap_per_core_done,
+      pref_accessmap_dl0_miss, pref_accessmap_dl0_hit, pref_accessmap_dl0_hit,
+      pref_accessmap_umlc_miss, pref_accessmap_umlc_hit, NULL,
+      NULL, NULL, NULL, NULL, NULL },
+
+    /* FOOTPRINTVOTE: dual-key demand footprint prediction. */
+    { "footprintvote", NULL, pref_footprint_vote_init, NULL,
+      pref_footprint_vote_per_core_done,
+      pref_footprint_vote_dl0_miss, pref_footprint_vote_dl0_hit, pref_footprint_vote_dl0_pref_hit,
+      NULL, NULL, NULL,
+      NULL, NULL, NULL, NULL, NULL },
+
+    /* SPATIAL: bounded online region footprint predictor. */
+    { "spatial", NULL, pref_spatial_init, NULL,
+      pref_spatial_per_core_done,
+      pref_spatial_dl0_miss, pref_spatial_dl0_hit, pref_spatial_dl0_hit,
+      pref_spatial_umlc_miss, pref_spatial_umlc_hit, NULL,
+      NULL, NULL, NULL, NULL, NULL },
+
     { NULL,  NULL,   		NULL,    		NULL,
                   NULL,
 		  NULL,        		NULL,      		NULL,      
